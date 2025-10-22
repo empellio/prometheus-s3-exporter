@@ -1,0 +1,30 @@
+## Prometheus S3 Exporter configuration
+
+[server]
+# Address to listen on (host:port). Default ":9877"
+listen_address = ":9877"
+# Metrics endpoint path. Default "/metrics"
+metrics_path = "/metrics"
+
+## Define one or more S3 targets. All are scraped concurrently in background.
+[[target]]
+name = "minio-local"
+endpoint = "localhost:9000"
+region = ""
+access_key = "minioadmin"
+secret_key = "minioadmin"
+secure = false
+path_style = true
+insecure_skip_verify = false
+# Empty means discover all buckets on the endpoint
+buckets = []
+# Optional prefix filters (apply to object keys)
+include_prefixes = []
+exclude_prefixes = []
+# How often to refresh/crawl buckets; Prometheus just scrapes cached results
+refresh_interval = "10m"
+# Per-request timeout to the S3 API
+timeout = "60s"
+# Pagination size for ListObjects
+list_max_keys = 1000
+
